@@ -269,7 +269,7 @@
     </details>
 
     <details class="unit card" id="cd2">
-      <summary><span class="badge">e-Portfolio</span><span class="unit-title">Collaborative Discussion 2: Agent Communication Languages</span><span class="unit-tags"><span class="tag">Initial Post</span><span class="tag">Peer Responses</span><span class="tag">Summary</span></span><span class="chev" aria-hidden="true"></span></summary>
+      <summary><span class="badge">e-Portfolio</span><span class="unit-title">Collaborative Discussion 2: Agent Communication Languages</span><span class="unit-tags"><span class="tag">Initial Post</span><span class="tag">Feedback</span><span class="tag">Peer Responses</span><span class="tag">Summary</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="unit-body prose">
 <p><strong>Question:</strong> What are the potential advantages and disadvantages of the use of agent communication languages such as KQML? How do they compare with method invocation in Python or Java?</p>
 <h3>Initial Post</h3>
@@ -278,6 +278,15 @@
 <p>On the other hand, KQML may increase system complexity because of the different types of messages. It also does not guarantee that all agents understand the message content in the same way, so a shared ontology is needed (Wooldridge, 2009). Exchanging and processing messages also adds time and computational cost.</p>
 <p>The main difference is that KQML sends a request to an independent agent, which can accept or reject it based on its capabilities and goals. In contrast, method invocation directly calls a method to perform a specific task, without giving the receiving component the same level of decision-making autonomy (Jennings, 2000).</p>
 <p>In my opinion, KQML is more suitable for systems where independent agents need to communicate and cooperate, while method invocation is more suitable for simple systems with predefined tasks. For example, a multi-agent system can use a simple communication approach inspired by KQML, with only a few message types such as request, result, error and done. This keeps the intent of each message clear without adding complexity. Using a multi-agent system does not necessarily mean using the full KQML language, but rather choosing what suits the project's requirements and size.</p>
+<h3>Feedback Received</h3>
+<ul>
+<li><strong>Tutor (25 Nov):</strong> described the post as clear and balanced, and liked the practical conclusion. He suggested adding a short KQML example, explaining performatives and speech act theory, noting KQML's weak formal semantics and the move to FIPA ACL, supporting the cost claims, explaining what the four message types leave out, and adding DOIs.</li>
+<li><strong>Damiano (29 Nov):</strong> showed that a small set of messages can stay expressive because meaning moves into the order of messages (Mallick and Chebolu, 2026), and that a single error type cannot tell failure from refusal. He suggested a separate refuse type and an explicit protocol (Robertson, 2005).</li>
+<li><strong>Igor (29 Nov):</strong> pointed out that my set has no way to say no, and suggested a refuse message, a named ontology with a not-understood reply, and messages only where an agent must be free to decide. He asked whether <em>done</em> should be a commitment (Singh, 1998).</li>
+<li><strong>Magdalena (29 Nov):</strong> made the same point about refusal, separating &ldquo;would not&rdquo; from &ldquo;could not&rdquo;, and suggested keeping the message layer at the boundaries between agents.</li>
+<li><strong>Rafaela (29 Nov):</strong> questioned whether KQML ideas still fit LLM agents, given newer protocols such as MCP and A2A (Ehtesham et al., 2025), and argued that governance and oversight remain open problems (Kang and Diponegoro, 2026).</li>
+</ul>
+<p><em>My reply to all (1 Dec):</em> I agreed that my set needed <em>refuse</em> and <em>not-understood</em>, answered Igor that <em>done</em> should mean the task is complete against criteria the receiver can check, and replied to Rafaela that an MCP tool call is close to method invocation, so the question of whether the receiver may decline does not disappear, while agreeing that governance needs its own layer.</p>
 <h3>Peer Responses</h3>
 <p><strong>To Igor:</strong></p>
 <p>Thank you, Igor, for a very detailed post. I especially liked your point that the real difference between KQML and method invocation is about who decides, not how the message is delivered.</p>
@@ -290,13 +299,34 @@
 <p>I also agree with your point about the cost of dialogue. More messages mean more delay, and if the performatives are not clear, the agents can still misunderstand each other. This is one of the reasons FIPA ACL later gave messages a clearer meaning than KQML (Wooldridge, 2009).</p>
 <p>However, I am not sure the privacy benefit is important in every system. When the agents belong to the same organisation, they usually do not need to hide information from each other, so the extra messages may add cost but give little benefit.</p>
 <p>In your opinion, which kinds of systems really need this level of privacy between agents?</p>
+<p><strong>To Damiano:</strong></p>
+<p>Thank you, Damiano, for a clear post. The account.withdraw(50) example shows the difference well: the caller decides, and the receiver simply runs. I also agree that weak semantics and private ontologies are real costs of ACLs.</p>
+<p>However, I would question two points. First, the claim that plans or beliefs cannot be exchanged through RMI or CORBA seems too strong. An object can easily pass a plan as structured data. What it cannot do is state what the sender intends by sending it. The real advantage of an ACL, in my view, is not the content it carries but the explicit performative around that content, based on speech act theory (Searle, 1969).</p>
+<p>Second, the conclusion presents the choice as either method invocation or ACLs. In practice, many systems combine both: method calls inside an agent, where predictability and type checking matter, and messages only at the boundaries between agents that must stay free to decide. This reduces the cost you describe without giving up autonomy where it matters.</p>
+<p>On the verification problem, one possible measure is to define messages by the public commitments they create rather than by private beliefs. Singh (1998) argues that because commitments can be observed, another agent, or a person, can check whether they were kept, even without access to the sender's mind. Similarly, in a closed system the ontology problem can be reduced by agreeing a shared, versioned vocabulary in advance, leaving negotiation (Payne and Tamma, 2014) for genuinely open environments.</p>
+<p>Do you think commitment-based semantics could address the assessment difficulty that Briot (2021) raises?</p>
 <h3>Summary Post</h3>
-<p><em>To be added in Unit 7.</em></p>
+<p>In my initial post, I argued that the key difference between an agent communication language such as KQML and method invocation is that the receiver can decide whether to act, while a method call simply runs. I concluded that a small KQML-inspired set of messages (request, result, error and done) would be enough for many systems.</p>
+<p>The KQML dialogue activity in Unit 6 made this concrete. When Agent A sends <code>(ask-one :content "(price IBM ?p)" :ontology stocks)</code>, Agent B can reply with <em>tell</em> or decline with <em>sorry</em> (Finin et al., 1994), whereas <code>b.getPrice("IBM")</code> gives it no choice. <em>ask-one</em> is a performative, based on speech act theory (Searle, 1969), which makes intent explicit. However, KQML lacked agreed formal semantics, one reason for the move to FIPA ACL (Labrou, Finin and Peng, 1999).</p>
+<p>My peers' feedback exposed a gap in my own argument. Igor, Magdalena and Damiano noted that my set has no way to say no, so a refusal would look like an error, and the sender cannot tell &ldquo;would not&rdquo; from &ldquo;could not&rdquo;. Following FIPA (2002), I would add refuse and not-understood. I also agree with Igor that done should be a checkable commitment (Singh, 1998), and with Damiano that a small set works only with an explicit protocol (Robertson, 2005). As Magdalena noted, messages are worth their extra cost only between independent agents; inside one agent, method calls remain cheaper.</p>
+<p>Rafaela questioned whether these ideas still fit LLM agents using MCP or A2A (Ehtesham et al., 2025). I think they do, as the same question of declining remains, but she was right that governance, such as human escalation, needs its own layer (Kang and Diponegoro, 2026).</p>
+<p>My view has changed: a small message set is enough only with refusal, shared meaning, a clear protocol and wider oversight.</p>
+<h3>How My View Changed</h3>
+<p>I started by thinking that a few simple message types were enough, as long as each message showed its intent. My colleagues showed me that my own set took away the very freedom I was defending, because an agent could not refuse without looking broken. I now see that a small message set only works when it can express refusal and misunderstanding, when its messages carry clear commitments, and when it sits inside a wider design for human oversight.</p>
 <h3>References</h3>
 <ul>
-<li>Finin, T., Fritzson, R., McKay, D. and McEntire, R. (1994) KQML as an agent communication language. <em>Proceedings of the Third International Conference on Information and Knowledge Management</em>. New York: ACM, 456&ndash;463.</li>
+<li>Briot, J.-P. (2021) From procedures, objects, actors, components, services, to agents: a comparative analysis of the history and evolution of programming abstractions. <em>arXiv</em>. DOI: 10.48550/arXiv.2112.12508.</li>
+<li>Ehtesham, A., Singh, A., Gupta, G.K. and Kumar, S. (2025) A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP). <em>arXiv</em>. DOI: 10.48550/arXiv.2505.02279.</li>
+<li>FIPA (2002) <em>FIPA Communicative Act Library Specification</em> (SC00037J). Geneva: Foundation for Intelligent Physical Agents.</li>
+<li>Finin, T., Fritzson, R., McKay, D. and McEntire, R. (1994) KQML as an agent communication language. <em>Proceedings of the Third International Conference on Information and Knowledge Management</em>. New York: ACM, 456&ndash;463. DOI: 10.1145/191246.191322.</li>
 <li>Jennings, N.R. (2000) On agent-based software engineering. <em>Artificial Intelligence</em> 117(2): 277&ndash;296.</li>
-<li>Labrou, Y., Finin, T. and Peng, Y. (1999) Agent communication languages: the current landscape. <em>IEEE Intelligent Systems</em> 14(2): 45&ndash;52.</li>
+<li>Kang, R. and Diponegoro, Y. (2026) Governance gaps in agent interoperability protocols: what MCP, A2A, and ACP cannot express. <em>arXiv</em>. DOI: 10.48550/arXiv.2606.31498.</li>
+<li>Labrou, Y., Finin, T. and Peng, Y. (1999) Agent communication languages: the current landscape. <em>IEEE Intelligent Systems</em> 14(2): 45&ndash;52. DOI: 10.1109/5254.757631.</li>
+<li>Mallick, A. and Chebolu, I. (2026) &micro;ACP: a formal calculus for expressive, resource-constrained agent communication. <em>arXiv</em>. DOI: 10.48550/arXiv.2601.00219.</li>
+<li>Payne, T.R. and Tamma, V. (2014) Negotiating over ontological correspondences with asymmetric and incomplete knowledge. <em>Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems</em>, 517&ndash;524.</li>
+<li>Robertson, D. (2005) A lightweight coordination calculus for agent systems. In: Leite, J. et al. (eds) <em>Declarative Agent Languages and Technologies II</em>. Berlin: Springer, 183&ndash;197. DOI: 10.1007/11493402_11.</li>
+<li>Searle, J.R. (1969) <em>Speech Acts: An Essay in the Philosophy of Language</em>. Cambridge: Cambridge University Press. DOI: 10.1017/CBO9781139173438.</li>
+<li>Singh, M.P. (1998) Agent communication languages: rethinking the principles. <em>Computer</em> 31(12): 40&ndash;47. DOI: 10.1109/2.735849.</li>
 <li>Shen, Y., Song, K., Tan, X., Li, D., Lu, W. and Zhuang, Y. (2023) HuggingGPT: Solving AI tasks with ChatGPT and its friends in Hugging Face. <em>Advances in Neural Information Processing Systems</em> 36.</li>
 <li>Wooldridge, M.J. (2009) <em>An Introduction to MultiAgent Systems</em>. 2nd edn. Chichester: John Wiley &amp; Sons.</li>
 </ul>
@@ -306,7 +336,7 @@
     <details class="unit card" id="team-project">
       <summary><span class="badge">Team</span><span class="unit-title">Development Team Project Log</span><span class="unit-tags"><span class="tag">Team Leader</span><span class="tag">Collaboration</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="unit-body prose">
-<p>Our team of four is writing a design proposal for an LLM-powered planning agent for academic research. I am the team leader. This log records the main steps and my role in them.</p>
+<p>Our team of four wrote a design proposal for an LLM-powered planning agent for academic research. I am the team leader. This log records the main steps and my role in them.</p>
 <div class="table-wrapper"><table>
 <thead><tr><th>Date</th><th>What happened</th><th>My role / note</th></tr></thead>
 <tbody>
@@ -328,6 +358,8 @@
 <tr><td>18 Nov 2026</td><td>Posted the Week 5 progress summary in the forum. All sections were moved into one Second Draft for discussion. The tutor confirmed we were on the right track and that the weekly forum summary was enough as our progress record. The team agreed that our two diagrams (system architecture and research planning workflow) meet the brief, so the member originally assigned the UML diagrams would focus on the Challenges section and final proofreading instead.</td><td>Adjusting roles to the real situation was better than producing extra diagrams that were not needed.</td></tr>
 <tr><td>20&ndash;23 Nov 2026</td><td>A team member noticed that the brief's checklist asks for bulleted lists. The sections were converted to bullet points, the workflow diagram was corrected, and all final sections were completed.</td><td>A good catch by a teammate that also helped reduce our word count.</td></tr>
 <tr><td>24 Nov 2026</td><td>Posted the Week 6 progress summary in the forum and started combining the report, checking the word count and references, proofreading and preparing the Turnitin check.</td><td>As leader, I am responsible for the final quality of the combined report.</td></tr>
+<tr><td>29 Nov 2026</td><td>Submitted the final report on behalf of the team, one day before the deadline (about 1,030 words, two diagrams, 23% Turnitin similarity with no single source above 5%). Submitted my peer evaluation form and posted the final progress summary (Week 7) in the forum.</td><td>Finishing a day early left time to fix any last problems.</td></tr>
+<tr><td>30 Nov 2026</td><td>Reminded the team in WhatsApp that the peer evaluation forms were due that night.</td><td>Each member's form affects their own mark, so a short reminder was worth sending.</td></tr>
 </tbody></table></div>
       </div>
     </details>
