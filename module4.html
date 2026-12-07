@@ -49,6 +49,7 @@
         <a class="chip" href="#unit-4">Unit 4</a>
         <a class="chip" href="#unit-5">Unit 5</a>
         <a class="chip" href="#unit-6">Unit 6</a>
+        <a class="chip" href="#unit-7">Unit 7</a>
         <a class="chip" href="#unit-8">Unit 8</a>
         <a class="chip" href="#cd1">Collaborative Discussion 1</a>
         <a class="chip" href="#cd2">Collaborative Discussion 2</a>
@@ -220,6 +221,30 @@
 <p>The content is written in KIF, where the relation comes first, then the object, then the value. A variable such as <code>?quantity</code> shows the value Alice is asking for. Both agents use the same ontology (<em>warehouse-stock</em>), so they understand terms such as <em>stock-level</em> and <em>hdmi-slots</em> in the same way. Without this shared ontology, Bob might not understand what Alice is asking for (Finin et al., 1994; Wooldridge, 2009).</p>
 <h3>Reflection</h3>
 <p>Writing the dialogue myself showed me small details that I missed when only reading about KQML. My first attempts used the wrong performative for Bob's answer and the same label for both questions, which would have made it impossible for Alice to match each answer to its question. This made the role of <code>:reply-with</code> and <code>:in-reply-to</code> very clear to me. It also connected to our team project, where each message carries a question identifier for the same reason, and where the Planner routes all messages in a way similar to a facilitator.</p>
+      </div>
+    </details>
+
+    <details class="unit card" id="unit-7">
+      <summary><span class="badge">Unit 7</span><span class="unit-title">Natural Language Processing (NLP)</span><span class="unit-tags"><span class="tag">Key Topics</span><span class="tag">Learning Activities</span><span class="tag">Reflection</span></span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="unit-body prose">
+<h3>Key Topics</h3>
+<ul>
+<li>Why NLP is hard: a programming language has fixed rules for what is valid, while natural language is ambiguous, keeps changing and depends on context, so a language model gives probabilities rather than a yes/no answer.</li>
+<li>Pragmatics: meaning that is implied but not stated, such as conversational implicature and presupposition, and the difficulty of detecting sarcasm.</li>
+<li>Statistical NLP: predicting the next word from the words before it, as in auto-complete.</li>
+<li>The distributional hypothesis (&ldquo;you shall know a word by the company it keeps&rdquo;) and Word2Vec, which learns a vector for each word from a large corpus, so that similar words are close together and relationships can be calculated, for example <em>king &minus; man + woman &asymp; queen</em> (Mikolov et al., 2013).</li>
+<li>Hearst patterns: simple text patterns such as &ldquo;C such as X&rdquo; or &ldquo;X and other C&rdquo; that find <em>is-a</em> (hyponym) relationships in large text collections, still used for ontology learning (Hearst, 1992).</li>
+<li>Formal grammars and two kinds of parse tree: constituency trees, which split a sentence into phrases, and dependency trees, which link words to each other with the main verb as the root. Dependency trees suit information extraction and free word order languages, while constituency trees suit work on sub-phrases.</li>
+</ul>
+<h3>Learning Activities</h3>
+<ul>
+<li>Studied the Unit 7 lecturecast on NLP and its techniques.</li>
+<li>Read the required readings on Word2Vec (Mikolov et al., 2013) and Hearst patterns (Hearst, 1992).</li>
+<li>Posted my Summary Post for Collaborative Discussion 2 (see below).</li>
+<li>Updated this e-Portfolio with my team project log and reflections.</li>
+</ul>
+<h3>Reflection</h3>
+<p>This unit made me see natural language from the opposite side to the earlier units. In Units 2 and 5, the aim was to remove ambiguity: first-order logic and KQML give each message one clear meaning. NLP starts from the fact that people do not talk like that, so the machine has to work with probabilities instead of rules. The Word2Vec example with hotel reviews was the clearest part for me, because it showed that the model learns meaning only from the data it is given, so the choice of dataset matters as much as the algorithm. Hearst patterns connected back to Unit 5, because building an ontology by hand is slow, and simple patterns over large text can help to build one. For our team project, this unit explained why an LLM can misunderstand a research request without showing any error, and why keeping a human check on the plan is still important.</p>
       </div>
     </details>
 
@@ -404,6 +429,7 @@
 <li>Bratman, M.E., Israel, D.J. and Pollack, M.E. (1988) Plans and resource-bounded practical reasoning. <em>Computational Intelligence</em> 4(3): 349&ndash;355.</li>
 <li>Brooks, R.A. (1991) Intelligence without representation. <em>Artificial Intelligence</em> 47(1&ndash;3): 139&ndash;159.</li>
 <li>Finin, T., Fritzson, R., McKay, D. and McEntire, R. (1994) KQML as an agent communication language. <em>Proceedings of the Third International Conference on Information and Knowledge Management</em>. New York: ACM, 456&ndash;463.</li>
+<li>Hearst, M.A. (1992) Automatic acquisition of hyponyms from large text corpora. <em>Proceedings of the 14th International Conference on Computational Linguistics (COLING)</em> 2: 539&ndash;545.</li>
 <li>Mikolov, T., Sutskever, I., Chen, K., Corrado, G. and Dean, J. (2013) Distributed representations of words and phrases and their compositionality. <em>Advances in Neural Information Processing Systems</em> 26: 3111&ndash;3119.</li>
 <li>Payne, T.R. and Tamma, V. (2014) Negotiating over ontological correspondences with asymmetric and incomplete knowledge. <em>Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems</em>, 517&ndash;524.</li>
 <li>Russell, S. and Norvig, P. (2021) <em>Artificial Intelligence: A Modern Approach</em>. 4th ed. Harlow: Pearson.</li>
