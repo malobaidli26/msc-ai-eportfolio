@@ -49,6 +49,7 @@
         <a class="chip" href="#unit-4">Unit 4</a>
         <a class="chip" href="#unit-5">Unit 5</a>
         <a class="chip" href="#unit-6">Unit 6</a>
+        <a class="chip" href="#unit-8">Unit 8</a>
         <a class="chip" href="#cd1">Collaborative Discussion 1</a>
         <a class="chip" href="#cd2">Collaborative Discussion 2</a>
         <a class="chip" href="#team-project">Team Project Log</a>
@@ -222,6 +223,40 @@
       </div>
     </details>
 
+    <details class="unit card" id="unit-8">
+      <summary><span class="badge">Unit 8</span><span class="unit-title">Understanding Natural Language Processing (NLP)</span><span class="unit-tags"><span class="tag">Key Topics</span><span class="tag">Learning Activities</span><span class="tag">Parse Trees</span><span class="tag">Reflection</span></span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="unit-body prose">
+<h3>Key Topics</h3>
+<ul>
+<li>Word embeddings with Word2Vec: each word is represented as a vector, so words used in similar contexts end up close to each other (Mikolov et al., 2013).</li>
+<li>Parse trees as a way to show the hidden hierarchy of a sentence, even though we read and write words in order (Zimmerman, 2019).</li>
+<li>Two kinds of parse tree: dependency trees, which link each word to the word it depends on, with the main verb as the root, and constituency trees, which split a sentence into nested phrases (S, NP, VP, PP).</li>
+<li>Structural ambiguity: the same words can have more than one valid tree, and each tree gives a different meaning.</li>
+</ul>
+<h3>Learning Activities</h3>
+<ul>
+<li>Read the Unit 8 reading on parse trees (Zimmerman, 2019).</li>
+<li>Completed the e-Portfolio activity &ldquo;Creating Parse Trees&rdquo; (below).</li>
+</ul>
+<h3>e-Portfolio Activity: Creating Parse Trees</h3>
+<p><strong>Task:</strong> create a constituency-based parse tree for three phrases. Labels used: S (sentence), NP (noun phrase), VP (verb phrase), PP (prepositional phrase), Det (determiner), N (noun), V (verb), P (preposition) and Pron (pronoun).</p>
+<p><strong>1. The government raised interest rates.</strong></p>
+<p class="image"><img src="images/tree1_government.png" alt="Constituency parse tree for 'The government raised interest rates'" /></p>
+<p>The sentence divides into the subject NP <em>The government</em> and the VP <em>raised interest rates</em>. <em>Interest rates</em> is a compound noun, so both nouns sit inside one NP, which is the object of the verb.</p>
+<p><strong>2. The internet gives everyone a voice.</strong></p>
+<p class="image"><img src="images/tree2_internet.png" alt="Constituency parse tree for 'The internet gives everyone a voice'" /></p>
+<p><em>Gives</em> takes two objects, so the VP contains two NPs: <em>everyone</em> (who receives) and <em>a voice</em> (what is given).</p>
+<p><strong>3. The man saw the dog with the telescope.</strong></p>
+<p>This sentence is structurally ambiguous (PP-attachment ambiguity), so it has two valid trees.</p>
+<p class="image"><img src="images/tree3a_telescope_instrument.png" alt="Parse tree where 'with the telescope' attaches to the verb phrase" /></p>
+<p><strong>Reading A:</strong> the PP <em>with the telescope</em> attaches to the VP, so it describes the action: the man used the telescope to see the dog.</p>
+<p class="image"><img src="images/tree3b_telescope_dog.png" alt="Parse tree where 'with the telescope' attaches to the noun phrase 'the dog'" /></p>
+<p><strong>Reading B:</strong> the PP attaches inside the NP <em>the dog</em>, so it describes the dog: the man saw a dog that had a telescope. The words are identical in both trees; only the structure changes, and with it the meaning.</p>
+<h3>Reflection</h3>
+<p>The main lesson for me was the difference between dependency and constituency trees. The reading uses spaCy, which produces dependency trees, while this activity asked for constituency trees, so I had to be careful not to mix the two. The third sentence was the most useful one. A person usually picks one meaning without noticing the other, but a parser has to choose explicitly, and the tree makes that choice visible. This connects to Unit 2, where first-order logic was introduced because natural language is ambiguous. An agent that takes instructions in natural language, like the LLM-powered agent in our team project, can misread a request in the same way, which is another reason why asking the user to confirm the plan before it runs is a sensible design choice.</p>
+      </div>
+    </details>
+
     <details class="unit card" id="cd1">
       <summary><span class="badge">e-Portfolio</span><span class="unit-title">Collaborative Discussion 1: Agent Based Systems</span><span class="unit-tags"><span class="tag">Initial Post</span><span class="tag">Feedback</span><span class="tag">Peer Responses</span><span class="tag">Summary</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="unit-body prose">
@@ -369,11 +404,13 @@
 <li>Bratman, M.E., Israel, D.J. and Pollack, M.E. (1988) Plans and resource-bounded practical reasoning. <em>Computational Intelligence</em> 4(3): 349&ndash;355.</li>
 <li>Brooks, R.A. (1991) Intelligence without representation. <em>Artificial Intelligence</em> 47(1&ndash;3): 139&ndash;159.</li>
 <li>Finin, T., Fritzson, R., McKay, D. and McEntire, R. (1994) KQML as an agent communication language. <em>Proceedings of the Third International Conference on Information and Knowledge Management</em>. New York: ACM, 456&ndash;463.</li>
+<li>Mikolov, T., Sutskever, I., Chen, K., Corrado, G. and Dean, J. (2013) Distributed representations of words and phrases and their compositionality. <em>Advances in Neural Information Processing Systems</em> 26: 3111&ndash;3119.</li>
 <li>Payne, T.R. and Tamma, V. (2014) Negotiating over ontological correspondences with asymmetric and incomplete knowledge. <em>Proceedings of the 13th International Conference on Autonomous Agents and Multiagent Systems</em>, 517&ndash;524.</li>
 <li>Russell, S. and Norvig, P. (2021) <em>Artificial Intelligence: A Modern Approach</em>. 4th ed. Harlow: Pearson.</li>
 <li>Searle, J.R. (1969) <em>Speech Acts: An Essay in the Philosophy of Language</em>. Cambridge: Cambridge University Press.</li>
 <li>Wooldridge, M. (2009) <em>An Introduction to MultiAgent Systems</em>. 2nd ed. Chichester: John Wiley &amp; Sons.</li>
 <li>Wooldridge, M. and Jennings, N.R. (1995) Intelligent agents: theory and practice. <em>The Knowledge Engineering Review</em> 10(2): 115&ndash;152.</li>
+<li>Zimmerman, V. (2019) Getting to grips with parse trees. <em>Towards Data Science</em>, 12 November.</li>
 </ul>
     </section>
   </main>
